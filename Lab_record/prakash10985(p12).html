@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JS Logic Assignment</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; background: #f0f2f5; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        input, button { padding: 10px; margin: 5px 0; border-radius: 4px; border: 1px solid #ccc; }
+        button { background: #28a745; color: white; cursor: pointer; border: none; }
+        button:hover { background: #218838; }
+        .output-section { margin-top: 20px; padding: 15px; background: #fffbe6; border-left: 5px solid #ffe58f; }
+        h4 { margin-bottom: 5px; color: #333; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>JS Controls & Loops Demo</h2>
+    <p>Enter a number to see conditionals and loops in action:</p>
+    
+    <input type="number" id="userInput" placeholder="Enter a small number">
+    <button onclick="runDemonstration()">Run Logic</button>
+
+    <div id="display">
+        </div>
+</div>
+
+<script>
+    function runDemonstration() {
+        const val = parseInt(document.getElementById('userInput').value);
+        const display = document.getElementById('display');
+        
+        if (isNaN(val)) {
+            display.innerHTML = "<p style='color:red;'>Please enter a valid number first!</p>";
+            return;
+        }
+
+        let htmlContent = "";
+
+        // 1. CONDITIONAL STATEMENT (if-else)
+        htmlContent += "<h3>1. Conditionals</h3>";
+        if (val % 2 === 0) {
+            htmlContent += `<p>The number <b>${val}</b> is Even.</p>`;
+        } else {
+            htmlContent += `<p>The number <b>${val}</b> is Odd.</p>`;
+        }
+
+        // 2. FOR LOOP (Multiplication Table)
+        htmlContent += "<h3>2. For Loop (Table)</h3><ul>";
+        for (let i = 1; i <= 5; i++) {
+            htmlContent += `<li>${val} x ${i} = ${val * i}</li>`;
+        }
+        htmlContent += "</ul>";
+
+        // 3. WHILE LOOP (Countdown)
+        htmlContent += "<h3>3. While Loop (Countdown)</h3><p>";
+        let count = val;
+        while (count >= 0) {
+            htmlContent += count + (count === 0 ? "" : ", ");
+            count--;
+        }
+        htmlContent += "</p>";
+
+        // 4. DO-WHILE LOOP (Runs at least once)
+        htmlContent += "<h3>4. Do-While Loop</h3>";
+        let attempt = 0;
+        do {
+            htmlContent += "<p>This message prints at least once using do-while.</p>";
+            attempt++;
+        } while (attempt < 0); // Condition is false, but code ran once anyway
+
+        display.innerHTML = htmlContent;
+    }
+</script>
+
+</body>
+</html>

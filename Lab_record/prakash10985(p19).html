@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced JS Interaction</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; background: #2c3e50; color: white; }
+        canvas { background: #ecf0f1; border: 5px solid #34495e; cursor: crosshair; }
+        .controls { margin: 20px; padding: 15px; background: #34495e; border-radius: 8px; }
+        #log { margin-top: 10px; font-family: monospace; color: #1abc9c; }
+    </style>
+</head>
+<body>
+
+    <h2>Canvas & DOM Interaction</h2>
+    <canvas id="gameCanvas" width="600" height="300"></canvas>
+    
+    <div class="controls">
+        <p>Use <b>Arrow Keys</b> to move the Red Square | <b>Click Canvas</b> to draw a circle</p>
+        <button onclick="clearAll()">Reset Everything</button>
+        <div id="log">Action Log: Waiting for input...</div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const log = document.getElementById('log');
+
+        // Player object (Scope & Arithmetic)
+        let player = { x: 50, y: 50, size: 30, color: "red", speed: 10 };
+
+        function drawPlayer() {
+            ctx.fillStyle = player.color;
+            ctx.fillRect(player.x, player.y, player.size, player.size);
+        }
+
+        // 1. Event Listener for Keyboard (Conditionals)
+        window.addEventListener('keydown', (e) => {
+            if (e.key === "ArrowRight") player.x += player.speed;
+            if (e.key === "ArrowLeft")  player.x -= player.speed;
+            if (e.key === "ArrowUp")    player.y -= player.speed;
+            if (e.key === "ArrowDown")  player.y += player.speed;
+            
+            updateCanvas();
+            log.innerText = `Action: Moved to ${player.x}, ${player.y}`;
+        });
+
+        // 2. Event Listener for Mouse (DOM Rect calculation)
+        canvas.addEventListener('mousedown', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+
+            ctx.beginPath();
+            ctx.arc(mouseX, mouseY, 15, 0, Math.PI * 2);
+            ctx.fillStyle = "#9b59b6"; // Purple
+            ctx.fill();
+            log.innerText = `Action: Drew circle at ${Math.round(mouseX)}, ${Math.round(mouseY)}`;
+        });
+
+        function updateCanvas() {
+            // Keep drawing the player without clearing circles
+            drawPlayer();
+        }
+
+        function clearAll() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            player = { x: 50, y: 50, size: 30, color: "red", speed: 10 };
+            drawPlayer();
+            log.innerText = "Action: Canvas Cleared";
+        }
+
+        // Initial Draw
+        drawPlayer();
+    </script>
+</body>
+</html>

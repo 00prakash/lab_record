@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Styles Example</title>
+
+  <!-- ✅ Internal CSS -->
+  <style>
+    body {
+      background-color: #f0f8ff;
+      font-family: Arial, sans-serif;
+      color: #222;
+    }
+
+    h1 {
+      color: darkblue;
+      text-align: center;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.5;
+      margin: 20px;
+    }
+
+    .highlight {
+      background-color: yellow;
+      padding: 5px;
+      border-radius: 5px;
+    }
+  </style>
+
+  <!-- ✅ External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ✅ Inline CSS -->
+  <h1 style="text-decoration: underline; color: darkgreen;">CSS Styling Demonstration</h1>
+
+  <p>This paragraph is styled using <b>internal CSS</b>.</p>
+
+  <p class="highlight">This paragraph uses both <b>internal</b> and <b>external</b> CSS styles.</p>
+
+  <p style="color: red; font-weight: bold;">
+    This text is styled using <b>inline CSS</b>.
+  </p>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head><title>JS Assignment</title></head>
+<body>
+    <form onsubmit="return validate(event)">
+        <input type="number" id="num" oninput="liveCheck()" placeholder="Enter 1-10" required>
+        <button type="submit">Calculate</button>
+    </form>
+    <div id="res"></div>
+
+<script>
+    // Scope: Const & Let
+    const LIMIT = 10;
+
+    function liveCheck() {
+        let val = document.getElementById('num').value;
+        // Conditional Statement
+        document.getElementById('res').innerText = (val > LIMIT) ? "Too high!" : "Valid range";
+    }
+
+    function validate(e) {
+        var inputVal = parseInt(document.getElementById('num').value); // Scope: Var
+        
+        if (inputVal < 1 || inputVal > LIMIT) {
+            alert("Input must be between 1 and 10");
+            e.preventDefault();
+            return false;
+        }
+
+        let output = "<b>Multiplication Table (Loop):</b><br>";
+        // For Loop & Arithmetic
+        for (let i = 1; i <= 5; i++) {
+            output += `${inputVal} x ${i} = ${inputVal * i}<br>`;
+        }
+        
+        document.getElementById('res').innerHTML = output;
+        alert("Operation Successful!");
+        e.preventDefault(); // Keep results on screen
+    }
+</script>
+</body>
+</html>

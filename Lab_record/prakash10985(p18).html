@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Node Management</title>
+    <style>
+        .item { padding: 8px; margin: 5px; border: 1px solid #ccc; background: #fff; display: flex; justify-content: space-between; }
+        .special { color: blue; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h3>Task List</h3>
+    <input type="text" id="taskInput" placeholder="Enter a task">
+    <button onclick="addItem()">Add Item (Append)</button>
+    <button onclick="modifyFirst()">Modify First Item</button>
+
+    <div id="listContainer">
+        </div>
+
+    <script>
+        const container = document.getElementById('listContainer');
+
+        // 1. CREATE and APPEND elements
+        function addItem() {
+            const text = document.getElementById('taskInput').value;
+            if (!text) return;
+
+            // Create new div element
+            const newNode = document.createElement('div');
+            newNode.className = 'item';
+            newNode.innerHTML = `${text} <button onclick="removeItem(this)">Remove</button>`;
+
+            // Append it to the container
+            container.appendChild(newNode);
+            document.getElementById('taskInput').value = ""; // Clear input
+        }
+
+        // 2. REMOVE elements (Remove Child)
+        function removeItem(btn) {
+            // 'this' refers to the button; parentNode refers to the div.item
+            const nodeToRemove = btn.parentNode;
+            container.removeChild(nodeToRemove);
+        }
+
+        // 3. MODIFY existing nodes
+        function modifyFirst() {
+            const firstChild = container.firstElementChild;
+            if (firstChild) {
+                // Changing text and adding a CSS class
+                firstChild.classList.toggle('special');
+                // Accessing the text node directly (first child of the div)
+                firstChild.childNodes[0].textContent = "Modified: " + firstChild.childNodes[0].textContent;
+            }
+        }
+    </script>
+</body>
+</html>

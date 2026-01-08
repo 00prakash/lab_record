@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Listener Assignment</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 50px; }
+        #box {
+            width: 100px; height: 100px;
+            background-color: #3498db;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: bold; border-radius: 8px;
+            transition: transform 0.1s;
+        }
+        .active-listener { border: 3px solid #2ecc71; }
+    </style>
+</head>
+<body>
+
+    <div id="box">MOVE ME</div>
+    <p>Use <b>Arrow Keys</b> to move | <b>Click</b> to change color</p>
+    
+    <button id="toggleBtn">Disable Keyboard Movement</button>
+
+    <script>
+        const box = document.getElementById('box');
+        const btn = document.getElementById('toggleBtn');
+        let x = 0; let y = 0;
+        let isEnabled = true;
+
+        // 1. Mouse Event: Change color on click
+        box.addEventListener('mousedown', function() {
+            const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+            this.style.backgroundColor = randomColor;
+        });
+
+        // 2. Keyboard Event: Move box
+        function moveBox(e) {
+            const step = 20;
+            if (e.key === "ArrowRight") x += step;
+            if (e.key === "ArrowLeft")  x -= step;
+            if (e.key === "ArrowUp")    y -= step;
+            if (e.key === "ArrowDown")  y += step;
+            
+            box.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        // Initially attach the keyboard listener
+        window.addEventListener('keydown', moveBox);
+
+        // 3. removeEventListener: Toggle the listener on/off
+        btn.addEventListener('click', () => {
+            if (isEnabled) {
+                window.removeEventListener('keydown', moveBox);
+                btn.innerText = "Enable Keyboard Movement";
+                box.innerText = "LOCKED";
+            } else {
+                window.addEventListener('keydown', moveBox);
+                btn.innerText = "Disable Keyboard Movement";
+                box.innerText = "MOVE ME";
+            }
+            isEnabled = !isEnabled;
+        });
+    </script>
+</body>
+</html>
